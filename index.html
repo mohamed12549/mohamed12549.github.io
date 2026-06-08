@@ -1,12 +1,623 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <title>Novira</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novira - المنصة التعليمية الذكية للطلاب</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Novira هي المنصة التعليمية المتكاملة لمشاركة الملفات الدراسية، محادثات الطلاب الجماعية، اختبارات تفاعلية، ومساعد الذكاء الاصطناعي الذكي بسيوني لمساعدتك في المذاكرة.">
+    <meta name="keywords" content="Novira, منصة تعليمية, ملفات دراسية, ذكاء اصطناعي, بسيوني, ملازم, امتحانات, مجموعات مذاكرة">
+    <meta name="author" content="Mohamed">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mohamed12549.github.io/">
+    <meta property="og:title" content="Novira - المنصة التعليمية الذكية للطلاب">
+    <meta property="og:description" content="شارك ملفاتك الدراسية، اختبر نفسك، وتحدث مع المساعد الذكي بسيوني لتطوير مستواك الدراسي.">
+    <meta property="og:image" content="https://mohamed12549.github.io/assets/images/icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050814;
+            --card-bg: rgba(15, 23, 42, 0.45);
+            --border-color: rgba(99, 102, 241, 0.15);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            --secondary: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Animated background elements */
+        .bg-glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(80px);
+            animation: float-slow 15s infinite ease-in-out alternate;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(80px);
+            animation: float-slow 18s infinite ease-in-out alternate-reverse;
+        }
+
+        @keyframes float-slow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 30px) scale(1.1); }
+            100% { transform: translate(-20px, -50px) scale(0.9); }
+        }
+
+        header {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 8, 20, 0.7);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to left, #fff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 5% 4rem 5%;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #818cf8;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to left, #ffffff, #c7d2fe, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-large {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px var(--primary-glow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary-large:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary-large {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary-large:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 4rem 5% 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to left, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(0,0,0,0) 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-color);
+            box-shadow: 0 12px 40px rgba(5, 8, 20, 0.8), 0 0 20px rgba(99, 102, 241, 0.05);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon-container {
+            width: 56px;
+            height: 56px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .feature-card:hover .feature-icon-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px var(--primary-glow);
+            border-color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            z-index: 2;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            z-index: 2;
+        }
+
+        /* App Ads Text Verification Section */
+        .verification-info {
+            background: rgba(15, 23, 42, 0.25);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .verification-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(5, 8, 20, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            direction: ltr;
+        }
+
+        .verification-box code {
+            color: #818cf8;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #03050d;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 3rem 5% 2rem 5%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 5%;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .feature-card {
+                padding: 2rem;
+            }
+        }
+    </style>
 </head>
-<body style="background-color: #0F172A; color: white; text-align: center; font-family: sans-serif; padding-top: 100px;">
-    <h1>Novira</h1>
-    <p>Official Developer Website</p>
-    <p style="color: #6366F1;">Authorized ads seller for Google AdMob</p>
+<body>
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#" class="logo-container">
+            <div class="logo-icon">N</div>
+            <span class="logo-text">Novira</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">الميزات</a></li>
+            <li><a href="#download">تحميل التطبيق</a></li>
+            <li><a href="/app-ads.txt">ملف الإعلانات</a></li>
+        </ul>
+        <a href="#download" class="btn-download">تحميل الآن</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">مستقبلك التعليمي يبدأ هنا</div>
+        <h1>ذاكر بذكاء، شارك، وتفوق مع Novira</h1>
+        <p>المنصة المتكاملة لطلاب المدارس والجامعات. تصفح وحمل ملخصاتك الدراسية، واجه تحديات الاختبارات، واستعن بـ "بسيوني" ذكائك الاصطناعي الخاص.</p>
+        <div class="hero-buttons" id="download">
+            <a href="https://play.google.com/store/apps/details?id=com.novira.official" target="_blank" class="btn-primary-large">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 8px;">
+                    <path d="M5,20V4A1,1,0,0,1,6.54,3.15l14,8a1,1,0,0,1,0,1.7l-14,8A1,1,0,0,1,5,20Z"/>
+                </svg>
+                تنزيل من متجر Google Play
+            </a>
+            <a href="#features" class="btn-secondary-large">اكتشف المميزات</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>ماذا يقدم لك تطبيق Novira؟</h2>
+            <p>صُممت منصتنا لتغطية كافة احتياجاتك الأكاديمية واليومية بأسلوب تفاعلي رائع.</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Feature 1: Digital Library -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+                <h3>المكتبة الرقمية والمستندات</h3>
+                <p>شارك وحمّل ملخصات المحاضرات، الكتب، الملازم، والامتحانات بصيغ PDF والصور بسهولة ويسر وبشكل مجاني تماماً.</p>
+            </div>
+
+            <!-- Feature 2: Bassiouni AI -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a10 10 0 0 1 8 4c.6.8 1 1.8 1 2.8c0 1.7-.8 3.3-2 4.4v4.8c0 .6-.4 1-1 1h-3a1 1 0 0 1-1-1v-2h-4v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1v-4.8c-1.2-1.1-2-2.7-2-4.4c0-1 .4-2 1-2.8A10 10 0 0 1 12 2z"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <h3>مساعد المذاكرة "بسيوني AI"</h3>
+                <p>مساعد ذكاء اصطناعي ذكي مصمم خصيصاً لمساعدتك على شرح المواد المعقدة، حل المسائل، والإجابة عن جميع أسئلتك الدراسية بشكل فوري ولحظي.</p>
+            </div>
+
+            <!-- Feature 3: Interactive Chats -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <h3>مجموعات المذاكرة والدردشة</h3>
+                <p>تواصل مع زملائك في الكلية أو المدرسة من خلال غرف المحادثة العامة والخاصة لمناقشة الدروس ومشاركة الحلول والخبرات الدراسية.</p>
+            </div>
+
+            <!-- Feature 4: Quizzes -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>اختبارات وتحديات تفاعلية</h3>
+                <p>اختبر معلوماتك باستمرار عبر بنوك الأسئلة والاختبارات التنافسية. حسّن ترتيبك الأسبوعي على لوحة المتصدرين واحصد النقاط لتأكيد تفوقك.</p>
+            </div>
+
+            <!-- Feature 5: Schedules -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>إدارة المهام والجدول الدراسي</h3>
+                <p>سجّل مواعيد محاضراتك، اختباراتك، والمواعيد النهائية للمشاريع والمهام الدراسية واحصل على تذكيرات ذكية لتبقى دائماً منظماً.</p>
+            </div>
+
+            <!-- Feature 6: Live Sports Matches -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        <path d="M2 12h20"></path>
+                    </svg>
+                </div>
+                <h3>توقعات ومباريات الكرة</h3>
+                <p>تابع مباريات كرة القدم والبطولات العالمية والمحلية، توقع النتائج الصحيحة، واجمع النقاط لتنافس بقية المستخدمين في لوحة المتصدرين الرياضية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Section for Crawling Info -->
+    <section class="verification-info">
+        <h3 style="margin-bottom: 1rem; font-size: 1.2rem; color: #fff;">تحقق الملكية وإثبات المالك المعتمد (app-ads.txt)</h3>
+        <p style="margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">ملف الترخيص الرسمي للإعلانات معتمد ومستضاف على هذا النطاق بنجاح:</p>
+        <div class="verification-box">
+            <code>google.com, pub-4813802277316487, DIRECT, f08c47fec0942fa0</code>
+            <a href="/app-ads.txt" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: bold; font-size: 0.85rem; padding: 4px 8px; background: rgba(99, 102, 241, 0.1); border-radius: 4px;">عرض الملف</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <div class="footer-logo-icon">N</div>
+            <span class="logo-text" style="font-size: 1.4rem;">Novira</span>
+        </div>
+        <ul class="footer-links">
+            <li><a href="#features">الميزات</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.novira.official" target="_blank">تحميل من Google Play</a></li>
+            <li><a href="/app-ads.txt">app-ads.txt</a></li>
+        </ul>
+        <div class="footer-copyright">
+            <p>&copy; 2026 تطبيق Novira. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
 </body>
 </html>
